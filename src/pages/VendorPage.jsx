@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
@@ -13,20 +14,23 @@ function VendorPage() {
     if (value) {
       setSearchParams({ cat: value })
     } else {
-      setSearchParams({}) // "All" removes ?cat= from the URL
+      setSearchParams({})
     }
   }
+
+  const items = useMemo(() => {
+    if (!vendor) return []
+    return menu.map((item) => ({
+      ...item,
+      vendorName: vendor.name,
+      vendorOwnerUid: vendor.ownerUid ?? null,
+    }))
+  }, [menu, vendor])
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
   if (!vendor) return <p>Vendor not found. <Link to="/">Back to vendors</Link></p>
 
-  // Each cart line must know its vendor and owner, so orders route to the right vendor.
-  const items = menu.map((item) => ({
-    ...item,
-    vendorName: vendor.name,
-    vendorOwnerUid: vendor.ownerUid ?? null,
-  }))
   const categories = vendor.categories ?? []
 
   return (
