@@ -50,3 +50,14 @@ For users/{uid}, only that user or an admin can read the profile, a new user can
 Q3. Why hiding vendor buttons in React is not enough
 
 Hiding vendor buttons or using RoleRoute in React only stops normal users from seeing the links on the page. Because our Firebase config is in the browser, a student could still open the browser console and call updateDoc() directly to change a menu price or category. React UI checks are only there to make the app clean and easy to use for each role. What actually stops a student from changing the database is firestore.rules on Google's servers, because Firestore checks request.auth.uid and the ownerUid on every request before saving any change.
+
+## Week 8
+
+Q1. Tests
+I wrote 11 automated tests across four files using Vitest and React Testing Library. First, `validation.test.js` checks `validateCheckout()` to ensure valid orders pass, empty fields are flagged together, and pickup times outside 7:00 am–10:00 pm are rejected—catching form validation regressions before deployment. Second, `MenuItemCard.test.jsx` verifies that item names and two-decimal RM prices render properly, clicking "Add to cart" triggers `onAdd`, and unavailable items disable the button as "Sold out"—catching broken click handlers or accidental purchases of out-of-stock food. Third, `ProtectedRoute.test.jsx` mocks `useAuth` to confirm unauthenticated guests are redirected to `/login` while signed-in users reach `/orders`, catching broken route guards. Finally, `features.test.js` tests my category filter helper (`filterMenuByCategory`) across single categories, `"All"`, and unknown categories to ensure menu filtering never drops valid items or crashes.
+
+Q2. Deployment
+To deploy CampusEats, I ran `npm run build` to bundle the app into `dist/`, initialized Firebase Hosting with `firebase init hosting` targeting `campuseats-2419091` as a single-page app, and deployed the site and Firestore security rules via `firebase deploy`, putting the app live at `https://campuseats-2419091.web.app`. One issue I hit during setup was PowerShell blocking the global `firebase` CLI command until I updated the execution policy and installed `firebase-tools`, and ensuring `firebase.json` included both the `** -> /index.html` rewrite and the `firestore.rules` path so deep links like `/orders` and `/vendor/:id` would not return 404 errors on refresh.
+
+Q3. One Decision I Would Change
+Looking back across Weeks 5–8, I would extract pure business logic—like checkout validation and category filtering—into standalone helper modules from the very beginning instead of embedding them directly inside React components. Keeping validation inside `CheckoutForm.jsx` early on coupled state management with business rules, which required refactoring before I could write clean unit tests in Week 8. Separating pure logic from UI components earlier would have made both component maintenance and automated testing much faster throughout the Firebase phase.

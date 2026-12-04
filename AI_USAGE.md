@@ -85,3 +85,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - **What I asked:** I asked for help syncing newly added menu categories to the stall's `categories` array for my filter-by-category feature, guidance on setting up the Firebase Rules Playground simulations, and help fixing two bugs: a permissions error when logging out and a blank screen on `VendorPage`.
 - **What I kept and verified:** I kept the `arrayUnion` update inside `addMenuItem` so new categories appear in the student filter bar, and restored `const categories = vendor.categories ?? []` in `VendorPage.jsx`. I tested the category filter with new items in the browser and ran the read/write checks in the Rules Playground.
 - **What needed fixing:** `categories` was accidentally removed in `VendorPage.jsx` during an edit, causing a `ReferenceError` until I added it back. I also had to publish the updated `firestore.rules` in the Firebase Console so logged-out users could still view approved stalls.
+
+## Week 8
+
+- **Tools used:** Gemini
+- **What I asked:** I asked for guidance on optimizing re-renders with `memo`, `useCallback`, and `useMemo`, setting up lazy-loaded routes with `React.lazy` and `Suspense`, configuring Vitest with React Testing Library to test `validateCheckout`, `MenuItemCard`, `ProtectedRoute`, and my Digit 1 category filter helper, and deploying to Firebase Hosting.
+- **What I kept or changed:** I kept the `memo` wrapper on `MenuItemCard`, the `useCallback`/`useMemo` memoization in `CartProvider`, the lazy imports in `App.jsx`, and the 11 Vitest unit/component tests, while keeping my existing `CheckoutForm` markup, Mahallah list, and `VendorPage` URL-param category filtering structure intact.
+- **One thing the AI got wrong:** It initially assumed a different `CheckoutForm` structure (with extra fields and different labels) and a local `package.json` `"deploy"` script before inspecting my actual files, so I had to align the code with my existing component props and run `npm run build` and `firebase deploy` directly.
