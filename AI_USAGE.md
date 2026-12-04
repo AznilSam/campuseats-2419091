@@ -78,3 +78,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - It used a fixed category list that did not match my shops
 
 **Bug I hit:** "Failed to resolve import ../hooks/useVendor.js" because I had not created the file yet. The vendors page was empty until I ran /seed.
+
+## Week 7
+
+- **Tool used:** Gemini
+- **What I asked:** I asked for help syncing newly added menu categories to the stall's `categories` array for my filter-by-category feature, guidance on setting up the Firebase Rules Playground simulations, and help fixing two bugs: a permissions error when logging out and a blank screen on `VendorPage`.
+- **What I kept and verified:** I kept the `arrayUnion` update inside `addMenuItem` so new categories appear in the student filter bar, and restored `const categories = vendor.categories ?? []` in `VendorPage.jsx`. I tested the category filter with new items in the browser and ran the read/write checks in the Rules Playground.
+- **What needed fixing:** `categories` was accidentally removed in `VendorPage.jsx` during an edit, causing a `ReferenceError` until I added it back. I also had to publish the updated `firestore.rules` in the Firebase Console so logged-out users could still view approved stalls.

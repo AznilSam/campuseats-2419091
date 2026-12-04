@@ -31,3 +31,22 @@ The data is in vendors/{vendorId}/menu/{itemId} in the field category. The butto
 const q = category ? query(menuRef, where('category', '==', category)) : menuRef
 
 VendorPage reads ?cat= from the URL with useSearchParams and passes it to useVendor. The menu effect depends on category, so when I click a button, React stops the old listener and starts a new query. When I click All, the category is empty, so there is no where and every item shows. Because it uses onSnapshot, changing an item’s category in the Firestore console updates the page without a refresh.
+
+# Week 7 reflection
+
+Q1. One rule explained
+
+match /menu/{itemId} {
+  allow read: if true;
+  allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+}
+
+This rule controls who can read and edit items inside vendors/{vendorId}/menu/{itemId}. The line allow read: if true lets anyone see the menu items, so students and logged-out users can browse the shop. The write line only allows an admin or the owner of that stall to create, edit or delete items. It checks vendorOwner(vendorId) == request.auth.uid, which gets the parent vendor document and compares its ownerUid with the signed-in user's uid. If a normal student or another vendor tries to change a price or category, both isAdmin() and the ownerUid check return false, so Firestore blocks the request.
+
+Q2. Read and write permissions across collections
+
+For users/{uid}, only that user or an admin can read the profile, a new user can only create their own document with role: 'student', and only an admin can change a user's role or delete them. For vendors/{vendorId}, anyone can read stalls where approved is true, a signed-in user can apply with approved: false, the stall owner can edit their own shop without changing approved or ownerUid, and only an admin can approve or delete a stall. For menu/{itemId}, anyone can read the items, while only an admin or the stall's ownerUid can write to them. For orders/{orderId}, only the student who ordered, the stall's vendorOwnerUid or an admin can read it. Students can only create orders with status: 'Received', vendors can only update the status field, and students can only change pickupTime or delete the order while it is still Received.
+
+Q3. Why hiding vendor buttons in React is not enough
+
+Hiding vendor buttons or using RoleRoute in React only stops normal users from seeing the links on the page. Because our Firebase config is in the browser, a student could still open the browser console and call updateDoc() directly to change a menu price or category. React UI checks are only there to make the app clean and easy to use for each role. What actually stops a student from changing the database is firestore.rules on Google's servers, because Firestore checks request.auth.uid and the ownerUid on every request before saving any change.
