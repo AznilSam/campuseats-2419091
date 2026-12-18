@@ -36,11 +36,11 @@ function App() {
                 <Route path="/become-vendor" element={<BecomeVendorPage />} />
               </Route>
 
-              <Route element={<RoleRoute role="vendor" />}>
+              <Route element={<RoleRoute roles={['vendor']} />}>
                 <Route path="/dashboard" element={<DashboardPage />} />
               </Route>
 
-              <Route element={<RoleRoute role="admin" />}>
+              <Route element={<RoleRoute roles={['admin']} />}>
                 <Route path="/admin" element={<AdminPage />} />
                 <Route path="/seed" element={<SeedPage />} />
               </Route>
