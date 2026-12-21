@@ -99,3 +99,7 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - **What I asked:** I asked for guidance on structuring the `public/sw.js` service worker lifecycle (`install`, `activate`, `fetch`), setting up the `beforeinstallprompt` cleanup in `useInstallPrompt`, and adding the `no-cache` header for `/sw.js` in `firebase.json`.
 - **What I kept or changed:** I kept the cache-first / network-first strategy, the `/__/` auth bypass, and the `useInstallPrompt` listener cleanup, while keeping my existing `Header.jsx` layout, `index.css` styles, and setting up the `manifest.webmanifest` shortcut to match my Digit 1 category filter (`/?cat=Rice`).
 - **One thing the AI got wrong:** It initially gave partial code snippets without checking my existing `index.html`, `Header.jsx`, `index.css`, and `firebase.json` files first, so I had to align the changes with my actual repo structure before building and testing offline.
+
+## Week 10
+- Tool(s):
+- none

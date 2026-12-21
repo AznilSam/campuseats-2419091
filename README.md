@@ -26,3 +26,13 @@ Follow Step 3 of the "Choose your route" guide. In short:
 - Students who did Lab 5 themselves (their own `week-5` tag with working login) get a bonus mark.
 
 Firebase project ID: campuseats-2419091
+
+## Offline behaviour
+
+| Request | Handled by | Strategy | Why |
+| --- | --- | --- | --- |
+| App shell (HTML, JS, CSS) | Precache | Precache | Opens instantly, offline |
+| Page URLs (`/`, `/vendor/:id`) | `navigateFallback` | `index.html` | Serves the cached app shell so React Router can render deep links offline |
+| `/__/auth/` (Google sign-in) | Denylist | Network only | Firebase Hosting sign-in redirects require a live network connection |
+| Menu photos (links) | `menu-images` | `CacheFirst` | Photos rarely change; caching them saves mobile data and works offline (capped at 60 entries / 30 days) |
+| Firestore and Auth | Not the worker | (Week 11) | Firestore handles its own offline cache and Auth requires live tokens |
