@@ -36,3 +36,10 @@ Firebase project ID: campuseats-2419091
 | `/__/auth/` (Google sign-in) | Denylist | Network only | Firebase Hosting sign-in redirects require a live network connection |
 | Menu photos (links) | `menu-images` | `CacheFirst` | Photos rarely change; caching them saves mobile data and works offline (capped at 60 entries / 30 days) |
 | Firestore and Auth | Not the worker | (Week 11) | Firestore handles its own offline cache and Auth requires live tokens |
+
+## Offline checklist
+- [/] Visit home and one vendor online, go offline, reload: menus show
+- [/] Place an order offline: the cart empties and "Waiting to send" shows
+- [/] Reconnect: the label disappears and the order is in the Firestore console
+- [/] Offline, Log in and Register are disabled with a message
+- [/] Vendor adds a menu item offline: it syncs when back online

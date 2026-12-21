@@ -14,7 +14,7 @@ import { db } from '../firebase.js'
 export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
 
 // One order per vendor in the cart, all in a single batch.
-export async function placeOrders(user, cart, details) {
+export function placeOrders(user, cart, details) {
   const byVendor = new Map()
   for (const line of cart) {
     const lines = byVendor.get(line.item.vendorId) ?? []
@@ -38,17 +38,22 @@ export async function placeOrders(user, cart, details) {
       createdAt: serverTimestamp(),
     })
   }
-  await batch.commit()
+  return batch.commit()
 }
 
 export function subscribeToMyOrders(uid, onData, onError) {
   const q = query(collection(db, 'orders'), where('studentUid', '==', uid))
   return onSnapshot(
     q,
+    { includeMetadataChanges: true },
     (snapshot) => {
-      const orders = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))
+      const orders = snapshot.docs.map((d) => ({
+        id: d.id,
+        ...d.data(),
+        pending: d.metadata.hasPendingWrites,
+      }))
       orders.sort((a, b) => (b.createdAt?.toMillis?.() ?? Date.now()) - (a.createdAt?.toMillis?.() ?? Date.now()))
-      onData(orders)
+      onData(orders, snapshot.metadata.fromCache)
     },
     onError,
   )
@@ -58,7 +63,16 @@ export function subscribeToVendorOrders(ownerUid, onData, onError) {
   const q = query(collection(db, 'orders'), where('vendorOwnerUid', '==', ownerUid))
   return onSnapshot(
     q,
-    (s) => onData(s.docs.map((d) => ({ id: d.id, ...d.data() }))),
+    { includeMetadataChanges: true },
+    (s) =>
+      onData(
+        s.docs.map((d) => ({
+          id: d.id,
+          ...d.data(),
+          pending: d.metadata.hasPendingWrites,
+        })),
+        s.metadata.fromCache,
+      ),
     onError,
   )
 }

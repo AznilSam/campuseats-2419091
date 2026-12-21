@@ -103,3 +103,11 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 ## Week 10
 - Tool(s):
 - none
+
+## Week 11
+
+- **Tools used:** Gemini
+- **What I asked:** I asked for full-file Lab 11 updates to turn on Firestore offline persistence (`persistentLocalCache` with `persistentMultipleTabManager`), create `useOnlineStatus` with `useSyncExternalStore`, add `OfflineBanner`, disable login and register offline, handle non-blocking offline writes with `hasPendingWrites` and `fromCache` in orders and `MenuManager`, and add the `OfflineBanner` unit test.
+- **What I kept or changed:** I applied all updates across `firebase.js`, `orders.js`, `useMyOrders.js`, `LoginPage.jsx`, `RegisterPage.jsx`, `HomePage.jsx`, `CartPage.jsx`, `OrdersPage.jsx`, `MenuManager.jsx`, `Layout.jsx`, and `index.css`, and kept my Digit 1 category filter working offline from the Firestore cache.
+- **One thing the AI got wrong:** It initially tried to update files one by one before I finished pasting all of them, and included inline citation tags alongside code blocks, which I asked it to stop doing before completing the updates.
+
