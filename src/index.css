@@ -138,3 +138,13 @@ a.card:hover { border-color: var(--green-light); }
   border-color: var(--green);
   color: #fff;
 }
+
+/* Lab 9 B1: the header wraps on a 390 px phone screen */
+@media (max-width: 600px) {
+  .header { flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 1rem; }
+  .nav { flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.95rem; }
+  .container { padding: 1rem; }
+}
+
+/* Lab 9 B3: install app button */
+.install-btn { font-weight: 700; text-decoration: underline; }

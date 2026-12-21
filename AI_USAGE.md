@@ -92,3 +92,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - **What I asked:** I asked for guidance on optimizing re-renders with `memo`, `useCallback`, and `useMemo`, setting up lazy-loaded routes with `React.lazy` and `Suspense`, configuring Vitest with React Testing Library to test `validateCheckout`, `MenuItemCard`, `ProtectedRoute`, and my Digit 1 category filter helper, and deploying to Firebase Hosting.
 - **What I kept or changed:** I kept the `memo` wrapper on `MenuItemCard`, the `useCallback`/`useMemo` memoization in `CartProvider`, the lazy imports in `App.jsx`, and the 11 Vitest unit/component tests, while keeping my existing `CheckoutForm` markup, Mahallah list, and `VendorPage` URL-param category filtering structure intact.
 - **One thing the AI got wrong:** It initially assumed a different `CheckoutForm` structure (with extra fields and different labels) and a local `package.json` `"deploy"` script before inspecting my actual files, so I had to align the code with my existing component props and run `npm run build` and `firebase deploy` directly.
+
+## Week 9
+
+- **Tools used:** Gemini
+- **What I asked:** I asked for guidance on structuring the `public/sw.js` service worker lifecycle (`install`, `activate`, `fetch`), setting up the `beforeinstallprompt` cleanup in `useInstallPrompt`, and adding the `no-cache` header for `/sw.js` in `firebase.json`.
+- **What I kept or changed:** I kept the cache-first / network-first strategy, the `/__/` auth bypass, and the `useInstallPrompt` listener cleanup, while keeping my existing `Header.jsx` layout, `index.css` styles, and setting up the `manifest.webmanifest` shortcut to match my Digit 1 category filter (`/?cat=Rice`).
+- **One thing the AI got wrong:** It initially gave partial code snippets without checking my existing `index.html`, `Header.jsx`, `index.css`, and `firebase.json` files first, so I had to align the changes with my actual repo structure before building and testing offline.
